@@ -1,0 +1,32 @@
+<section>
+  <p>Exchange values are relative to your chosen base unit. Removing a currency archives it rather than deleting actor balances. Disabled and archived coins still contribute to encumbrance.</p>
+  <div class="flexrow">
+    <button type="button" data-action="preset" data-group="mw">Majestic Wilderlands</button>
+    <button type="button" data-action="preset" data-group="sw">Standard S&amp;W</button>
+    <button type="button" data-action="add"><i class="fas fa-plus"></i> Add currency</button>
+  </div>
+  {{#each coins as |c|}}
+  <fieldset>
+    <legend>{{c.name}} ({{c.symbol}}) {{#if c.archived}}— Archived{{/if}}</legend>
+    <div class="flexrow">
+      <label>Name <input type="text" name="{{c.id}}.name" value="{{c.name}}" /></label>
+      <label>Abbreviation <input type="text" name="{{c.id}}.symbol" value="{{c.symbol}}" /></label>
+    </div>
+    <div class="flexrow">
+      <label>Exchange value <input type="number" min="1" step="1" name="{{c.id}}.value" value="{{c.value}}" /></label>
+      <label>Coins per pound <input type="number" min="0.000001" step="any" name="{{c.id}}.coinsPerPound" value="{{c.coinsPerPound}}" /></label>
+      <label>Enabled <input type="checkbox" name="{{c.id}}.enabled" {{checked c.enabled}} {{#if c.archived}}disabled{{/if}} /></label>
+    </div>
+    <div class="flexrow">
+      <button type="button" data-action="up" data-id="{{c.id}}" title="Move up"><i class="fas fa-arrow-up"></i></button>
+      <button type="button" data-action="down" data-id="{{c.id}}" title="Move down"><i class="fas fa-arrow-down"></i></button>
+      {{#if c.archived}}
+      <button type="button" data-action="restore" data-id="{{c.id}}">Restore</button>
+      {{else}}
+      <button type="button" data-action="remove" data-id="{{c.id}}"><i class="fas fa-trash"></i> Delete</button>
+      {{/if}}
+    </div>
+  </fieldset>
+  {{/each}}
+  <button type="submit"><i class="fas fa-save"></i> Save currencies</button>
+</section>
