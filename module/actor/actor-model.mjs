@@ -103,6 +103,11 @@ class BaseCharacterData extends TypeDataModel {
         gp: new NumberField({ integer: true, min: 0, initial: 0 }),
         sp: new NumberField({ integer: true, min: 0, initial: 0 }),
         cp: new NumberField({ integer: true, min: 0, initial: 0 }),
+        gc: new NumberField({ integer: true, min: 0, initial: 0 }),
+        sm: new NumberField({ integer: true, min: 0, initial: 0 }),
+        goldPennies: new NumberField({ integer: true, min: 0, initial: 0 }),
+        d: new NumberField({ integer: true, min: 0, initial: 0 }),
+        f: new NumberField({ integer: true, min: 0, initial: 0 }),
         gems: new StringField(),
         misc: new StringField
       })
@@ -293,6 +298,11 @@ export class ContainerData extends TypeDataModel {
         gp: new NumberField({ integer: true, min: 0, initial: 0 }),
         sp: new NumberField({ integer: true, min: 0, initial: 0 }),
         cp: new NumberField({ integer: true, min: 0, initial: 0 }),
+        gc: new NumberField({ integer: true, min: 0, initial: 0 }),
+        sm: new NumberField({ integer: true, min: 0, initial: 0 }),
+        goldPennies: new NumberField({ integer: true, min: 0, initial: 0 }),
+        d: new NumberField({ integer: true, min: 0, initial: 0 }),
+        f: new NumberField({ integer: true, min: 0, initial: 0 }),
         gems: new StringField(),
         misc: new StringField
       })

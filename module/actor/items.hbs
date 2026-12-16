@@ -8,6 +8,41 @@
       {{ localize 'SWORDS_WIZARDRY.CharacterSheet.Equipment.Treasures' }}
     </h3>
   </div>
+  <h4 class="align-center">Wilderlands Coinage</h4>
+  <div class="resources grid grid-3col">
+    <div class="resource">
+      <label class="modifier-label" for="{{actor.id}}-mw-gc">Gold Crowns (GC)</label>
+      <div class="resource-content">
+        <input id="{{actor.id}}-mw-gc" class="modifier-value" type="number" min="0" step="1" name="system.treasure.gc" value="{{system.treasure.gc}}" data-dtype="Number"/>
+      </div>
+    </div>
+    <div class="resource">
+      <label class="modifier-label" for="{{actor.id}}-mw-sm">Silver Marks (SM)</label>
+      <div class="resource-content">
+        <input id="{{actor.id}}-mw-sm" class="modifier-value" type="number" min="0" step="1" name="system.treasure.sm" value="{{system.treasure.sm}}" data-dtype="Number"/>
+      </div>
+    </div>
+    <div class="resource">
+      <label class="modifier-label" for="{{actor.id}}-mw-goldPennies">Gold Pennies (GP)</label>
+      <div class="resource-content">
+        <input id="{{actor.id}}-mw-goldPennies" class="modifier-value" type="number" min="0" step="1" name="system.treasure.goldPennies" value="{{system.treasure.goldPennies}}" data-dtype="Number"/>
+      </div>
+    </div>
+    <div class="resource">
+      <label class="modifier-label" for="{{actor.id}}-mw-d">Silver Pennies (d)</label>
+      <div class="resource-content">
+        <input id="{{actor.id}}-mw-d" class="modifier-value" type="number" min="0" step="1" name="system.treasure.d" value="{{system.treasure.d}}" data-dtype="Number"/>
+      </div>
+    </div>
+    <div class="resource">
+      <label class="modifier-label" for="{{actor.id}}-mw-f">Copper Farthings (f)</label>
+      <div class="resource-content">
+        <input id="{{actor.id}}-mw-f" class="modifier-value" type="number" min="0" step="1" name="system.treasure.f" value="{{system.treasure.f}}" data-dtype="Number"/>
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary>Standard S&amp;W coinage (legacy balances)</summary>
   <div class="resources grid grid-4col">
     <div class="resource">
       <label class="modifier-label" >
@@ -66,6 +101,7 @@
       </div>
     </div>
   </div>
+  </details>
   <div class="resources grid grid-1col">
     <div class="resource">
       <label class="modifier-label" >
