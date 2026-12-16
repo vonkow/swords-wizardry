@@ -8,7 +8,7 @@ For catalog import, set `system.wilderlandsCost` to the original price string an
 await Item.create({name: 'Torch', type: 'item', system: {wilderlandsCost: '2f/ea', quantity: 1, weight: 0.2}});
 ```
 
-This change provides price notation only: no automatic coin exchange, merchant checkout, actor wallet conversion, or XP changes. Wilderlands rates: 4 farthings per silver penny, 20 silver pennies per gold penny, 240 per silver mark, 320 per gold crown.
+This change provides price notation only: no automatic coin exchange, merchant checkout, legacy wallet conversion, or XP changes. Wilderlands rates: 4 farthings per silver penny, 20 silver pennies per gold penny, 240 per silver mark, 320 per gold crown.
 
 ## Manual Foundry smoke test
 
@@ -19,3 +19,7 @@ This change provides price notation only: no automatic coin exchange, merchant c
 - Run the example import macro and inspect the new item.
 
 The system ID and upstream manifest remain unchanged on this development branch. Do not install over a production world or publish the upstream manifest as a fork release. A fork-specific release manifest and tested deployment process are required.
+
+## Actor coinage
+
+Characters, NPCs and containers have five independent nonnegative integer treasure fields: `system.treasure.gc`, `sm`, `goldPennies`, `d`, and `f` (all under `system.treasure`). The separate goldPennies key avoids conflating new gold pennies with legacy gp. Standard balances remain editable under a collapsed legacy section; no automatic conversion occurs. Character encumbrance includes new coins at 250 small coins/lb, 16 crowns/lb, and 1 mark/lb, in addition to unchanged legacy coin encumbrance. Test saving all five fields, reopening the actor, and checking that 16 crowns, 250 pennies and one mark add three pounds to character encumbrance. Runtime testing remains outstanding.
