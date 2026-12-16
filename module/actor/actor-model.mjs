@@ -1,7 +1,7 @@
 const { TypeDataModel } = foundry.abstract;
 const {
   SchemaField, ArrayField, HTMLField, BooleanField,
-  NumberField, StringField
+  NumberField, StringField, ObjectField
 } = foundry.data.fields;
 
 class BaseCharacterData extends TypeDataModel {
@@ -108,6 +108,7 @@ class BaseCharacterData extends TypeDataModel {
         goldPennies: new NumberField({ integer: true, min: 0, initial: 0 }),
         d: new NumberField({ integer: true, min: 0, initial: 0 }),
         f: new NumberField({ integer: true, min: 0, initial: 0 }),
+        customCoins: new ObjectField({ initial: {} }),
         gems: new StringField(),
         misc: new StringField
       })
@@ -303,6 +304,7 @@ export class ContainerData extends TypeDataModel {
         goldPennies: new NumberField({ integer: true, min: 0, initial: 0 }),
         d: new NumberField({ integer: true, min: 0, initial: 0 }),
         f: new NumberField({ integer: true, min: 0, initial: 0 }),
+        customCoins: new ObjectField({ initial: {} }),
         gems: new StringField(),
         misc: new StringField
       })
