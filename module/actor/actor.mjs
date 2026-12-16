@@ -105,6 +105,15 @@ export class SwordsWizardryActor extends Actor {
                      + (Number(treasure.cp) || 0);
     totalWeight += Math.floor(totalCoins / 10);
 
+    // Majestic Wilderlands: 250 pennies/farthings per pound,
+    // 16 gold crowns per pound, and one silver mark per pound.
+    const mwSmallCoins = (Number(treasure.goldPennies) || 0)
+                       + (Number(treasure.d) || 0)
+                       + (Number(treasure.f) || 0);
+    totalWeight += mwSmallCoins / 250
+                 + (Number(treasure.gc) || 0) / 16
+                 + (Number(treasure.sm) || 0);
+
     systemData.carryWeight.value = totalWeight;
 
     // Movement rate based on weight and STR carry modifier
