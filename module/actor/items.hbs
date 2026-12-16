@@ -8,64 +8,32 @@
       {{ localize 'SWORDS_WIZARDRY.CharacterSheet.Equipment.Treasures' }}
     </h3>
   </div>
-  <div class="resources grid grid-4col">
+  <h4 class="align-center">Coinage</h4>
+  <div class="resources grid grid-3col">
+    {{#each activeCoins as |coin|}}
     <div class="resource">
-      <label class="modifier-label" >
-        {{ localize 'SWORDS_WIZARDRY.CharacterSheet.Equipment.Platinum' }}
-      </label>
+      <label class="modifier-label">{{coin.name}} ({{coin.symbol}})</label>
       <div class="resource-content">
-        <input
-          class="modifier-value"
-          type="text"
-          name="system.treasure.pp"
-          value="{{system.treasure.pp}}"
-          data-dtype="Number"
-        />
+        <input class="modifier-value" type="number" min="0" step="1" name="{{coin.path}}" value="{{coin.balance}}" data-dtype="Number"/>
       </div>
     </div>
-    <div class="resource">
-      <label class="modifier-label" >
-        {{ localize 'SWORDS_WIZARDRY.CharacterSheet.Equipment.Gold' }}
-      </label>
-      <div class="resource-content">
-        <input
-          class="modifier-value"
-          type="text"
-          name="system.treasure.gp"
-          value="{{system.treasure.gp}}"
-          data-dtype="Number"
-        />
-      </div>
-    </div>
-    <div class="resource">
-      <label class="modifier-label" >
-        {{ localize 'SWORDS_WIZARDRY.CharacterSheet.Equipment.Silver' }}
-      </label>
-      <div class="resource-content">
-        <input
-          class="modifier-value"
-          type="text"
-          name="system.treasure.sp"
-          value="{{system.treasure.sp}}"
-          data-dtype="Number"
-        />
-      </div>
-    </div>
-    <div class="resource">
-      <label class="modifier-label" >
-        {{ localize 'SWORDS_WIZARDRY.CharacterSheet.Equipment.Copper' }}
-      </label>
-      <div class="resource-content">
-        <input
-          class="modifier-value"
-          type="text"
-          name="system.treasure.cp"
-          value="{{system.treasure.cp}}"
-          data-dtype="Number"
-        />
-      </div>
-    </div>
+    {{/each}}
   </div>
+  {{#if inactiveCoins.length}}
+  <details>
+    <summary>Inactive / archived coinage (balances retained)</summary>
+    <div class="resources grid grid-3col">
+      {{#each inactiveCoins as |coin|}}
+      <div class="resource">
+        <label class="modifier-label">{{coin.name}} ({{coin.symbol}})</label>
+        <div class="resource-content">
+          <input class="modifier-value" type="number" min="0" step="1" name="{{coin.path}}" value="{{coin.balance}}" data-dtype="Number"/>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </details>
+  {{/if}}
   <div class="resources grid grid-1col">
     <div class="resource">
       <label class="modifier-label" >

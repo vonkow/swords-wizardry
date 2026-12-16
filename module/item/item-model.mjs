@@ -23,8 +23,10 @@ class TangibleItemData extends BaseItemData {
         required: true, integer: true, minimum: 0, initial: 1
       }),
       weight: new NumberField({
-        required: true, integer: true, minimum: 0, initial: 1
+        required: true, integer: false, min: 0, initial: 1
       }),
+      // Original price notation; blank retains standard S&W coin fields.
+      wilderlandsCost: new StringField({ initial: '' }),
       pp: new NumberField({ integer: true, min: 0, initial: 0 }),
       gp: new NumberField({ integer: true, min: 0, initial: 0 }),
       sp: new NumberField({ integer: true, min: 0, initial: 0 }),

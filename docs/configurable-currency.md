@@ -1,0 +1,11 @@
+# Configurable currency
+
+Open Configure Settings → System Settings → Currency Management as a GM. The world starts with the five Majestic Wilderlands denominations active, matching the previous fork. The Standard S&W button enables the original four coin fields instead; the preset buttons preserve edited definitions and balances. Add custom denominations, edit names, symbols, relative integer exchange values and coins per pound, reorder, disable, delete (archive), or restore. Save to apply the changes. Actor equipment sheets are generated from the configuration.
+
+Existing treasure fields retain their paths. New denominations use stable generated IDs under system.treasure.customCoins. Archived and disabled currencies remain accessible in the collapsed inactive section and continue to count toward carried weight. Deletion is intentionally non-destructive even for actors in compendiums or inactive scenes; no conversion or permanent balance purge is performed. Renaming or reordering never changes the storage ID. Do not use a preset switch to convert money: exchange values are relative within an economy, not a universal conversion between economies. Standard preset exchange values are editable defaults. Coin weight is now calculated fractionally for all denominations, including legacy S&W coins (previously rounded down to whole pounds).
+
+Item cost strings remain as implemented in PR #1. Exchange values are stored for future use; automatic exchange, treasure XP, merchant payments, item-price parsing and total wealth valuation are not implemented.
+
+## Tests
+
+Run node --test tests/currency.test.mjs for pure currency helpers. In a backed-up Foundry test world: open the manager as GM; add a coin, rename and reorder it, save, edit its balance on character/NPC/container sheets, reload and verify persistence. Delete it and verify its balance is still in the inactive section and its weight unchanged. Restore it. Switch presets and verify existing balances do not change. Test non-GM access, invalid rates, duplicate active symbols, token actors and compendium actors. Check legacy GP and item prices are unaffected. Verify the manager opens and actor sheets refresh on connected clients. Runtime tests are required before release.

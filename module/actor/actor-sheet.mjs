@@ -1,3 +1,4 @@
+import { actorCurrencies } from "../currency/currency.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 const { TextEditor } = foundry.applications.ux;
@@ -128,6 +129,9 @@ export class SwordsWizardryActorSheet extends HandlebarsApplicationMixin(ActorSh
     );
     context.actor = this.actor;
     context.system = this.actor.system;
+    const coins = actorCurrencies(context.system.treasure);
+    context.activeCoins = coins.filter(c => c.enabled && !c.archived);
+    context.inactiveCoins = coins.filter(c => !c.enabled || c.archived);
     context.flags = this.actor.flags;
     context.effects = this.actor.effects;
 
@@ -189,7 +193,17 @@ export class SwordsWizardryActorSheet extends HandlebarsApplicationMixin(ActorSh
 
   static async #onSubmitForm(event, form, formData) {
     event.preventDefault();
-    await this.document.update(formData.object);
+    const data = formData.object;
+    for (const c of actorCurrencies(this.document.system.treasure)) {
+      if (!(c.path in data)) continue;
+      const n = Number(data[c.path]);
+      if (!Number.isSafeInteger(n) || n < 0) {
+        ui.notifications.warn("Coin balances must be nonnegative whole numbers.");
+        return;
+      }
+      data[c.path] = n;
+    }
+    await this.document.update(data);
   }
 
   static async #onEditImage(event, target) {

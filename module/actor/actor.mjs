@@ -1,3 +1,4 @@
+import { coinWeight } from "../currency/currency.mjs";
 import { SaveRoll } from '../rolls/rolls.mjs';
 import { MoraleRoll } from '../rolls/rolls.mjs';
 
@@ -99,11 +100,7 @@ export class SwordsWizardryActor extends Actor {
     // TODO If misc equipment is checked on character sheet add 10 lbs
     // if (systemData.carryingMiscEquipment) totalWeight += 10;
     const treasure = systemData.treasure || {};
-    const totalCoins = (Number(treasure.gp) || 0)
-                     + (Number(treasure.pp) || 0)
-                     + (Number(treasure.sp) || 0)
-                     + (Number(treasure.cp) || 0);
-    totalWeight += Math.floor(totalCoins / 10);
+    totalWeight += coinWeight(treasure);
 
     systemData.carryWeight.value = totalWeight;
 
