@@ -1,7 +1,10 @@
+import { registerCurrencySettings } from "./currency/currency.mjs";
+
 /**
  * Register all of the system's settings
  */
 export function registerSystemSettings() {
+  registerCurrencySettings();
   // Use ascending Armor Class
   game.settings.register("swords-wizardry", "useAscendingAC", {
     name: "Use ascending AC",
