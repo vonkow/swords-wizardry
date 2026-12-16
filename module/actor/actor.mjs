@@ -1,3 +1,4 @@
+import { coinWeight } from "../currency/currency.mjs";
 import { SaveRoll } from '../rolls/rolls.mjs';
 import { MoraleRoll } from '../rolls/rolls.mjs';
 
@@ -99,20 +100,7 @@ export class SwordsWizardryActor extends Actor {
     // TODO If misc equipment is checked on character sheet add 10 lbs
     // if (systemData.carryingMiscEquipment) totalWeight += 10;
     const treasure = systemData.treasure || {};
-    const totalCoins = (Number(treasure.gp) || 0)
-                     + (Number(treasure.pp) || 0)
-                     + (Number(treasure.sp) || 0)
-                     + (Number(treasure.cp) || 0);
-    totalWeight += Math.floor(totalCoins / 10);
-
-    // Majestic Wilderlands: 250 pennies/farthings per pound,
-    // 16 gold crowns per pound, and one silver mark per pound.
-    const mwSmallCoins = (Number(treasure.goldPennies) || 0)
-                       + (Number(treasure.d) || 0)
-                       + (Number(treasure.f) || 0);
-    totalWeight += mwSmallCoins / 250
-                 + (Number(treasure.gc) || 0) / 16
-                 + (Number(treasure.sm) || 0);
+    totalWeight += coinWeight(treasure);
 
     systemData.carryWeight.value = totalWeight;
 
