@@ -51,7 +51,7 @@ export function validateCoins(coins) {
 }
 function refreshActors() {
   const actors = new Set(game.actors?.contents ?? []);
-  for (const token of canvas?.tokens?.placeables ?? []) if (token.actor) actors.add(token.actor);
+  for (const token of globalThis.canvas?.tokens?.placeables ?? []) if (token.actor) actors.add(token.actor);
   for (const actor of actors) {
     actor.reset();
     if (actor.sheet?.rendered) actor.sheet.render(false);
@@ -74,6 +74,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 class CurrencyManager extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "sw-currency-manager", tag: "form",
+    classes: ["swords-wizardry"],
     window: { title: "Currency Management", resizable: true },
     position: { width: 720, height: 660 },
     form: { handler: CurrencyManager.save, closeOnSubmit: false },
@@ -83,7 +84,7 @@ class CurrencyManager extends HandlebarsApplicationMixin(ApplicationV2) {
       down: CurrencyManager.move, preset: CurrencyManager.preset
     }
   };
-  static PARTS = { form: { template: "systems/swords-wizardry/module/currency/currency-manager.hbs", scrollable: [""] } };
+  static PARTS = { form: { template: "systems/swords-wizardry/module/currency/currency-manager.hbs", scrollable: ["section"] } };
   draft = copy(definitions());
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);
